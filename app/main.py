@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from starlette.responses import JSONResponse
 
+from app.api.controllers.ranking_controller import ranking_router
 from app.config.app_settings import AppSettings
 from app.services.logging.logger_config import setup_logging
 
@@ -21,7 +22,7 @@ async def lifespan(app: FastAPI):
 
 
 def register_routes(app: FastAPI):
-    pass
+    app.include_router(ranking_router)
 
 
 def create_app() -> FastAPI:
