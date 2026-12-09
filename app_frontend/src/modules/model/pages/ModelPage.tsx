@@ -1,9 +1,11 @@
-import React from 'react'
-import { useFuzzyModel } from '../../ranking/hooks/api'
+import React, { useEffect, useState } from 'react'
+import { useFuzzyModel, useOptions, useRanking } from '../../ranking/hooks/api'
 import { CurvesChart } from '../../../shared/viz/CurvesChart'
 import { CRITERION_COLORS, TERM_COLORS } from '../../../shared/viz/palette'
-import { RulesTable } from '../../ranking/components/RulesTable'
-import type { NamedCurve } from '../../ranking/types/types'
+import { RulesTable } from '../components/RulesTable'
+import { CityDetails } from '../components/CityDetails'
+import { SearchForm } from '../../ranking/components/SearchForm'
+import type { NamedCurve, RankingQuery } from '../../ranking/types/types'
 
 function Card({
   title,
@@ -28,13 +30,26 @@ const termSeries = (curves: NamedCurve[]) =>
 
 const ModelPage: React.FC = () => {
   const { data: model, error } = useFuzzyModel()
+  const options = useOptions()
+  const [query, setQuery] = useState<RankingQuery | null>(null)
+  const [cityName, setCityName] = useState<string | null>(null)
+  const ranking = useRanking(query)
+
+  useEffect(() => {
+    if (options.data && !query) setQuery(options.data.defaults)
+  }, [options.data, query])
+
+  const results = ranking.data?.results ?? []
+  const city = results.find((r) => r.city === cityName) ?? results[0]
 
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-bold text-gray-800">Model rozmyty</h1>
-      <p className="mt-1 text-sm text-gray-600">
-        Funkcje przynależności (etap A), termy zmiennych lingwistycznych i bazy reguł profili (etap
-        B).
+    <div>
+      <h1 className="text-3xl font-bold text-gray-900">Jak to działa</h1>
+      <p className="mt-2 max-w-3xl text-gray-600">
+        Każdy kierunek oceniamy logiką rozmytą. Najpierw sprawdzamy, w jakim stopniu (0–1) pogoda,
+        cena noclegu i czas lotu zgadzają się z preferencjami (etap A). Potem reguły JEŚLI–TO
+        wnioskowania Mamdaniego łączą te stopnie w jedno dopasowanie (etap B), a z zagregowanego
+        wyniku powstaje ranking (etap C).
       </p>
       {error && (
         <div className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
@@ -117,6 +132,40 @@ const ModelPage: React.FC = () => {
               </Card>
             ))}
           </div>
+
+          <h2 className="mt-8 text-lg font-semibold text-gray-800">
+            Etapy A–C krok po kroku dla wybranego kierunku
+          </h2>
+          {options.data && query && (
+            <div className="mt-3 rounded-lg bg-white p-4 shadow-sm">
+              <SearchForm options={options.data} query={query} onChange={setQuery} />
+              <label className="mt-6 block max-w-sm">
+                <span className="mb-2 block text-sm font-semibold text-gray-700">Kierunek</span>
+                <select
+                  className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm"
+                  value={city?.city ?? ''}
+                  onChange={(e) => setCityName(e.target.value)}
+                >
+                  {results.map((r) => (
+                    <option key={r.city} value={r.city}>
+                      #{r.rank} {r.city}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          {ranking.data && city && (
+            <div className="mt-4 rounded-lg bg-white p-5 shadow-sm">
+              <CityDetails
+                city={city}
+                criteria={ranking.data.criteria}
+                outputX={ranking.data.output_x}
+                model={model}
+                query={ranking.data.query}
+              />
+            </div>
+          )}
         </>
       )}
     </div>

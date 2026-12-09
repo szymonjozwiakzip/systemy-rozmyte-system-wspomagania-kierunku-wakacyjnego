@@ -9,9 +9,9 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Navigate to="/ranking" replace />} />
-          <Route path="/ranking" element={<RankingPage />} />
-          <Route path="/model" element={<ModelPage />} />
+          <Route path="/" element={<Navigate to="/szukaj" replace />} />
+          <Route path="/szukaj" element={<RankingPage />} />
+          <Route path="/jak-to-dziala" element={<ModelPage />} />
           <Route path="*" element={<NoPage />} />
         </Route>
       </Routes>

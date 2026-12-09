@@ -1,5 +1,5 @@
 import React from 'react'
-import type { Rule, RuleActivation } from '../types/types'
+import type { Rule, RuleActivation } from '../../ranking/types/types'
 import { ACCENT, CRITERION_LABELS, TERM_LABELS, fmt } from '../../../shared/viz/palette'
 
 interface Props {

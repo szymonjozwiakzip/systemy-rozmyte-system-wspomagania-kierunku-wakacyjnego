@@ -1,5 +1,10 @@
 import React from 'react'
-import type { CityResult, CriterionModel, FuzzyModel, RankingQuery } from '../types/types'
+import type {
+  CityResult,
+  CriterionModel,
+  FuzzyModel,
+  RankingQuery,
+} from '../../ranking/types/types'
 import { CurvesChart, type Series } from '../../../shared/viz/CurvesChart'
 import { ACCENT, CRITERION_COLORS, CRITERION_LABELS, fmt } from '../../../shared/viz/palette'
 import { RulesTable } from './RulesTable'
