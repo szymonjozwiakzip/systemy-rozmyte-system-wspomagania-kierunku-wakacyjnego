@@ -1,0 +1,32 @@
+[tool.black]
+# https://pypi.org/project/black/
+line-length = 120
+target-version = ['py312']
+
+[tool.isort]
+# https://pycqa.github.io/isort/docs/configuration/options.html
+indent = 4
+line_length = 120
+multi_line_output = 3
+use_parentheses = true
+combine_as_imports = true
+include_trailing_comma = true
+
+[tool.flake8]
+# https://flake8.pycqa.org/en/latest/index.html
+# https://pypi.org/project/Flake8-pyproject/
+max-line-length = 120
+# E203 (whitespace before ':') conflicts with black's slice formatting: https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html
+extend-ignore = ["E203"]
+
+[tool.pylint.format]
+max-args = 10
+max-attributes = 10
+max-line-length = 120
+disable = [
+    "C0114", # (missing-module-docstring)
+    "C0115", # (missing-class-docstring)
+    "C0116", # (missing-function-docstring)
+    "R0903", # (too-few-public-methods),
+    "E1136", # (unsubscriptable-object)
+]
