@@ -1,0 +1,23 @@
+# Python
+*.py[cod]
+__pycache__/
+.venv
+.pytest_cache/
+
+# Node
+node_modules/
+build/
+dist/
+
+# Env / logs
+.env
+logs
+*.log
+
+# Data downloaded at build time
+data/raw/*
+!data/raw/.gitkeep
+
+# IDE / OS
+.idea/
+.DS_Store

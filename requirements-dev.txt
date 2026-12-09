@@ -1,0 +1,7 @@
+black==25.1.0
+flake8==7.1.2
+Flake8-pyproject==1.2.3
+ipdb==0.13.13
+isort==6.1.0
+pylint==3.3.6
+pytest==9.1.1

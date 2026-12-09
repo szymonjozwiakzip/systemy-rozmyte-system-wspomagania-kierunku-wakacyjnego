@@ -1,0 +1,7 @@
+.venv
+.git
+.idea
+app_frontend
+logs
+.env
+**/__pycache__
