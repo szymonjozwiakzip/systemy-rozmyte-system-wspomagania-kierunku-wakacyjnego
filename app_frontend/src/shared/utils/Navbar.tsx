@@ -1,5 +1,5 @@
 import React, { type ReactElement } from 'react'
-import { FaPlaneDeparture, FaListOl } from 'react-icons/fa'
+import { FaChartArea, FaListOl, FaPlaneDeparture } from 'react-icons/fa'
 import { Link, useLocation } from 'react-router-dom'
 import { useBackendHealth } from '../api/useBackendHealth'
 import { NAV_ROUTES, type NavIcon } from './navRoutes'
@@ -7,9 +7,11 @@ import { NAV_ROUTES, type NavIcon } from './navRoutes'
 // react-icons' IconType return type isn't assignable under this TypeScript version; cast to a plain component.
 const BrandIcon = FaPlaneDeparture as unknown as () => ReactElement
 const RankingIcon = FaListOl as unknown as () => ReactElement
+const ModelIcon = FaChartArea as unknown as () => ReactElement
 
 const ICONS: Record<NavIcon, ReactElement> = {
   ranking: <RankingIcon />,
+  model: <ModelIcon />,
 }
 
 const STATUS_LABEL = { checking: 'sprawdzam…', up: 'online', down: 'offline' }
