@@ -67,28 +67,3 @@ export interface RankingResponse {
   output_x: number[]
   results: CityResult[]
 }
-
-export interface RuleCondition {
-  criterion: string
-  terms: string[]
-}
-
-export interface Rule {
-  id: string
-  conditions: RuleCondition[]
-  output: string
-}
-
-export interface ProfileRules {
-  profile: string
-  label: string
-  rules: Rule[]
-}
-
-export interface FuzzyModel {
-  temperature_sets: NamedCurve[]
-  flight_set: NamedCurve
-  input_terms: NamedCurve[]
-  output_terms: NamedCurve[]
-  profiles: ProfileRules[]
-}

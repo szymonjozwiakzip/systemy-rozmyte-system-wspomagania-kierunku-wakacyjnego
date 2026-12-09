@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { FuzzyModel, OptionsResponse, RankingQuery, RankingResponse } from '../types/types'
+import type { OptionsResponse, RankingQuery, RankingResponse } from '../types/types'
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, init)
@@ -19,7 +19,6 @@ function useFetch<T>(url: string): { data: T | null; error: string | null } {
 }
 
 export const useOptions = () => useFetch<OptionsResponse>('/api/options')
-export const useFuzzyModel = () => useFetch<FuzzyModel>('/api/model')
 
 export function useRanking(query: RankingQuery | null, delayMs = 250) {
   const [data, setData] = useState<RankingResponse | null>(null)
